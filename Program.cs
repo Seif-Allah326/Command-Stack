@@ -10,11 +10,7 @@ class Program
             
             Console.WriteLine("Type text to append('exit' to exit, 'undo' to undo and 'redo' to redo): ");
             var input = Console.ReadLine();
-            if (input is null)
-            {
-                Console.WriteLine("Please, enter a text!");
-                continue;
-            }
+            if (input is null) break;
             if (input == "exit") break;
             else if (input == "undo")
             {
