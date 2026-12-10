@@ -26,7 +26,7 @@ class TextBuffer
         if (_redo.TryPop(out var chunck))
         {
             _undo.Push(chunck);
-            Append(chunck);
+            _text += chunck;
             return true;
         }
         return false;
