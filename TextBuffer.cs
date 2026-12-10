@@ -5,37 +5,37 @@ class TextBuffer
     private readonly Stack<string> _undo = new();
     private readonly Stack<string> _redo = new();
     public string Text => _text;
-    public void Append(string chunck)
+    public void Append(string chunk)
     {
-        _text = _text + chunck;
-        _undo.Push(chunck);
+        _text = _text + chunk;
+        _undo.Push(chunk);
         _redo.Clear();
     }
     public bool UndoLast()
     {
-        if (_undo.TryPop(out var chunck))
+        if (_undo.TryPop(out var chunk))
         {
-            _redo.Push(chunck);
-            _text = Execute(_text, chunck);
+            _redo.Push(chunk);
+            _text = Execute(_text, chunk);
             return true;
         }
         return false;
     }
     public bool RedoLast()
     {
-        if (_redo.TryPop(out var chunck))
+        if (_redo.TryPop(out var chunk))
         {
-            _undo.Push(chunck);
-            _text += chunck;
+            _undo.Push(chunk);
+            _text += chunk;
             return true;
         }
         return false;
         
     }
-    private static string Execute(string _originalText, string chunck)
+    private static string Execute(string _originalText, string chunk)
     {
-        if (!_originalText.EndsWith(chunck)) return _originalText;
-        _originalText = _originalText.Substring(0, _originalText.Length - chunck.Length);
+        if (!_originalText.EndsWith(chunk)) return _originalText;
+        _originalText = _originalText.Substring(0, _originalText.Length - chunk.Length);
         return _originalText;
     }
 }
