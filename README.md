@@ -71,10 +71,10 @@ It exposes four members:
 | bool RedoLast() | Puts the most recently undone chunk back, returns false if there was nothing to redo |
 
 Because every chunk was appended at the end, undo removes it by length rather than by searching:
-
+```
 csharp
 _text = _text.Substring(0, _text.Length - chunk.Length);
-
+```
 
 That string surgery lives in a private static helper, Execute, so the undo logic stays readable.
 
@@ -89,7 +89,7 @@ Program.cs holds only the input loop. It reads a line, decides which TextBuffer 
 - exit breaks the loop
 - anything else goes to buffer.Append
 
-The bool return is what lets the loop print "There is nothing to undo!" without checking the stack first.
+The bool return is what lets the loop print "Nothing to undo!" without checking the stack first.
 
 
 ## Project layout
