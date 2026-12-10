@@ -71,8 +71,8 @@ It exposes four members:
 | bool RedoLast() | Puts the most recently undone chunk back, returns false if there was nothing to redo |
 
 Because every chunk was appended at the end, undo removes it by length rather than by searching:
-```
-csharp
+
+```csharp
 _text = _text.Substring(0, _text.Length - chunk.Length);
 ```
 
