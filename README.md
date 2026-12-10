@@ -51,19 +51,46 @@ exit
 
 ## How it works
 
-`Program.cs` holds the whole app. Three pieces of state drive it:
+The app is split in two: Program.cs talks to the user, and TextBuffer.cs holds the state and the logic.
 
-- `originalText`, the buffer you are editing.
-- `undo`, a `Stack<string>` of the chunks that have been appended, most recent on top.
-- `redo`, a `Stack<string>` of the chunks that `undo` took off, most recent on top.
+### TextBuffer
 
-`undo` pops a chunk off `undo`, pushes it onto `redo`, and shortens the buffer by that chunk. `redo` reads the top of `redo`, appends it back onto the buffer, and pushes it onto `undo`. Because every chunk was appended at the end, undo can remove it by length rather than by searching:
+TextBuffer owns everything about the text. Three private fields drive it:
 
-```csharp
-originalText.Substring(0, originalText.Length - chunk.Length);
-```
+- _text, the buffer you are editing.
+- _undo, a Stack<string> of the chunks that have been appended, most recent on top.
+- _redo, a Stack<string> of the chunks that undo took off, most recent on top.
 
-That helper lives in a nested `Undo` class so the string surgery is separate from the input loop.
+It exposes four members:
+
+| Member | What it does |
+| --- | --- |
+| Text | The current buffer, read-only from outside |
+| Append(string chunk) | Adds chunk to the end, records it on _undo, and clears _redo |
+| bool UndoLast() | Removes the most recent chunk, returns false if there was nothing to undo |
+| bool RedoLast() | Puts the most recently undone chunk back, returns false if there was nothing to redo |
+
+Because every chunk was appended at the end, undo removes it by length rather than by searching:
+
+csharp
+_text = _text.Substring(0, _text.Length - chunk.Length);
+
+
+That string surgery lives in a private static helper, Execute, so the undo logic stays readable.
+
+Append clearing _redo is what makes the history behave like a real editor: once you type after undoing, the redo branch is gone.
+
+### Program
+
+Program.cs holds only the input loop. It reads a line, decides which TextBuffer method to call, and prints buffer.Text. It never touches the stacks.
+
+- undo calls buffer.UndoLast()
+- redo calls buffer.RedoLast()
+- exit breaks the loop
+- anything else goes to buffer.Append
+
+The bool return is what lets the loop print "There is nothing to undo!" without checking the stack first.
+
 
 ## Project layout
 
