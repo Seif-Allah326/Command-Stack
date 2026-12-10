@@ -32,10 +32,10 @@ class TextBuffer
         return false;
         
     }
-    private static string Execute(string _originalText, string _textToAppend)
+    private static string Execute(string _originalText, string chunck)
     {
-        if (!_originalText.EndsWith(_textToAppend)) return _originalText;
-        _originalText = _originalText.Substring(0, _originalText.Length - _textToAppend.Length);
+        if (!_originalText.EndsWith(chunck)) return _originalText;
+        _originalText = _originalText.Substring(0, _originalText.Length - chunck.Length);
         return _originalText;
     }
 }
