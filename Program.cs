@@ -20,7 +20,7 @@ class Program
             {
                 if (!textBuffer.RedoLast()) Console.WriteLine("Nothing to redo!");
             }
-            else textBuffer.Append(input);
+            else if (input.Length > 0) textBuffer.Append(input);
             Console.WriteLine(textBuffer.Text);
         }
     }
