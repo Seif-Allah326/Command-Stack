@@ -69,7 +69,8 @@ That helper lives in a nested `Undo` class so the string surgery is separate fro
 
 ```text
 Command-Stack/
-├── Program.cs           # input loop, undo/redo logic, helper
+├── Program.cs           # input loop and interface
+├── TextBuffer.cs        # undo/redo logic, helper
 ├── CommandStack.csproj  # project file, targets net10.0
 ├── .gitignore
 └── README.md
